@@ -1,0 +1,195 @@
+{{define ""}}
+<!doctype html>
+<title>TodoList</title>
+<style>
+    body {
+        background: black;
+        color: grey;
+    }
+    a{
+        color: purple;
+    }
+    button {
+        cursor: pointer;
+    }
+    {{/*.projects li{
+        list-bullet-point-style: solid-round;
+    list-bullet-point-color={{.Color}}
+    }*/}}
+
+    .p3::marker{
+        color: blue;
+    }
+    .p5::marker{
+        color: orange;
+    }
+    .p9::marker{
+        color: red;
+    }
+
+    {{range.Data.Projects}}
+    .j{{.ID}}{
+        color: {{.Color}};
+    }
+    {{end}}
+    .tasks a{
+        display: inline-block;
+    }
+    li a {
+        text-decoration: none;
+    }
+    .tasks{
+        padding: 0;
+    }
+    .tasks li {
+        margin-left: 2em;
+        line-height: 1.4em;
+    }
+    .tasks [type=checkbox]{
+        cursor: pointer;
+        margin-left: -1.5em;
+
+        background: red;
+        color: #ff0;
+        accent-color: #9d3039;
+    }
+</style>
+
+<a href=/inbox>📥 Inbox</a>
+<a href=/upcoming>Upcoming</a>
+<form method=post action=/search>
+    <label>
+        <input type=search placeholder="Search Tasks">
+    </label>
+    <button title="Search">🔍</button>
+</form>
+<h2>Projects</h2>
+<ul class=projects>
+    {{range .Data.Projects}}
+        <li style="color:{{.Color.Hex3}}"><a href=/project/{{.ID}}>{{.Name}}{{with .UnfinishedQty}} <span>{{.}}</span>{{end}}</a>
+    {{end}}
+</ul>
+<!-- Slimline version of Project Insert form... -->
+<form method=post action=/projectInsert>
+    <label>Color<input type=color name=c data-random></label>
+    <label>Name<input name=n required></label>
+    <button>Create</button>
+</form>
+
+<!--If any hidden-->
+<a href=/hidden>Hidden <span>5</span></a>
+<!--end If-->
+<hr>
+<h2>Tasks</h2>
+<ul class=tasks>
+    {{range.Data.Tasks}}
+        <li{{with.Priority}} class='p{{.}}'{{end}}>
+            <label>
+                <input type=checkbox name=d title="Finish task">
+                <a href=/task/{{.ID}}>{{.Name}}</a>
+            </label>
+            {{with.Due}}<a href={{.UpcomingURL}}><time>{{.}}</time></a>{{end}}<br>
+            {{with.Project}}<a class='j{{.ID}}' href=/project/{{.ID}}>{{.Name}}</a>{{else}}<a href=/inbox>📥 Inbox</a>{{end}}
+    {{end}}
+
+        <hr>
+
+    <li class='p1'><a href=/task/ABc>Fix the heater</a>
+        <time>23/Aug</time>
+        <div>House</div>
+
+    <li class='p3 overdue'>Chop Wood
+        <time>17/Jan</time>
+
+    <li><a href=/task/324>Chimney sweep</a>
+        <div>House</div>
+
+    <li><a href=/task/873>Mow lawn</a>
+        <div>House</div>
+    <li id=Tk9>
+        <a href=/task/Tk9>Engine oil change</a>
+        Project: <button class='moveTo'>Car</button> <!--(click to change the project this task belongs in)-->
+        <form action='done/Tk9'>
+            <label>Done <input type=checkbox name=done></label>
+        </form>
+        <button>Delete</button>
+        <label>Reminder: <button>Aug 24 @ 08:00</button></label><!--Click button to change reminder date time-->
+
+    </li>
+
+</ul>
+
+<!------------------>
+<!-- settings page-->
+<!------------------>
+<h2>Settings</h2>
+<nav class=settingsMenu>
+    <li><a href='settings/datetime'>Date & time format</a></li>
+</nav>
+
+<div class=settings>
+    Time -
+    12 hour
+    <input type='radio' value='12'>
+
+    <input value='AM'>
+    <input value='PM'>
+    24 hour
+    <input type='radio' value='12' checked>
+
+    <input type='radio' value='zero'>
+    <input type='radio' value='no zero'>
+<br>
+    Date -
+    dd/mm/yy
+    <input type='radio' value='0' checked>
+    mm/dd/yy
+    <input type='radio' value='1'>
+    dd Mmm yy
+    <input type='radio' value='2'>
+
+    Custom
+    <input type='radio' value='3'>
+    <!-- Only required if custom is selected -->
+    <input required name='dateTimeFormat' value='yy-mm-dd'>
+</div>
+
+
+
+<!------------------>
+<!-- new project dialog -->
+<!------------------>
+<dialog open>
+    <h2>New Project</h2>
+    <form method=post action=/projectInsert>
+        <label>
+            Project Name
+            <input name=n required>
+        </label>
+        <label>
+            Parent project
+            <select name=parent>
+                <option selected>
+                    {{range .Data.Projects}}
+                        <option value={{.ID}}>{{.Name}}
+                        {{end}}
+            </select>
+        </label>
+
+        <label>Color
+            <input type=color name=c data-random>
+        </label>
+        <button>Save</button>
+    </form>
+</dialog>
+
+<script async>
+    (function generateRandomColor(){
+        // Saves the server from generating random colors that aren't used by the client each page load.
+        let elements = document.querySelectorAll('input[data-random]'), l = elements.length;
+        while(l--){
+            elements[l].value = "#" + ((1 << 24) * Math.random() | 0).toString(16).padStart(6, "0")
+        }
+    })();
+</script>
+{{end}}
