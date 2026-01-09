@@ -20,6 +20,8 @@ func (svr Server) Run() {
 
 	var err error
 
+	startDB("todoList.db")
+
 	h := http.Server{Addr: svr.address.Host}
 	go func() {
 		if err = h.ListenAndServe(); err != nil {
