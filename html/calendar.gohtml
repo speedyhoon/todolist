@@ -1,6 +1,7 @@
+{{define ""}}
 <!DOCTYPE html>
 <html lang=en>
-<title>Calendar</title>
+<title>TodoList - {{.Title}}</title>
 <style>
     .\31:before {
         content: "1";
@@ -315,7 +316,7 @@
         cursor: pointer;
     }
 </style>
-<h1>Calendar</h1>
+<h1>{{.Title}}</h1>
 <h1 class="center">
     <button title="Saturday, 10 Jan">Today</button>
     <button title="Previous month">&lt;</button>
@@ -600,3 +601,4 @@
         document.removeEventListener('mousemove', dragElement);
     }
 </script>
+{{end}}
