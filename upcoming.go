@@ -1,5 +1,5 @@
 package todolist
 
-func GetUpcoming() []Task {
+func GetUpcoming() Tasks {
 	return nil
 }

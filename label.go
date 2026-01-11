@@ -13,7 +13,7 @@ type Label struct {
 	Modified time.Time
 }
 
-var labels []Label
+var labels Labels
 
 func AddLabel(projectID *uint64, name string) {
 	name = strings.TrimSpace(name)

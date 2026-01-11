@@ -13,10 +13,10 @@ type Task struct {
 	Section     *Section
 	Parent      uint64 // Project ID - for subtasks in different projects?
 	Priority
-	Labels    []Label
+	Labels    Labels
 	Reminders []time.Time
 	// Location	// Reminder when you reach a location.
-	SubTasks  []Task
+	SubTasks  Tasks
 	Completed time.Time // When the task was completed. Handy for correcting when tasks were completed in the past.
 	Done      bool      // If the task is complete or not
 	Ignore    bool      // If the task was not completed in time or no longer needed. (hidden from the task list but isn't removed from calendar)

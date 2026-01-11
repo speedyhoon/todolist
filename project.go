@@ -19,10 +19,10 @@ type Project struct {
 	Icon          []byte
 	Hidden        bool
 	Trashed       bool
-	Labels        []Label // Unique labels in each project.
-	SortOrder     uint64  // Order that projects are displayed in.
-	Tasks         []Task
-	Sections      []Section
+	Labels        Labels // Unique labels in each project.
+	SortOrder     uint64 // Order that projects are displayed in.
+	Tasks         Tasks
+	Sections      Sections
 	UnfinishedQty uint16
 }
 
