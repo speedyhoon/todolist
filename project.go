@@ -116,3 +116,8 @@ func (p *Project) sectionInsert(s Section) (uint64, error) {
 	p.Sections = append(p.Sections, s)
 	return s.Id, nil
 }
+
+func ProjectGet(id ID) (*Project, error) {
+	var p Project
+	return &p, getter2(tblProject(), id, &p)
+}
