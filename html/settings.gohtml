@@ -1,0 +1,36 @@
+{{define ""}}
+<!doctype html>
+<title>TodoList - {{.Title}}</title>
+<h1>{{.Title}}</h1>
+
+<nav class=settingsMenu>
+    <li><a href='settings/datetime'>Date & time format</a></li>
+</nav>
+
+<div class=settings>
+    Time -
+    12 hour
+    <input type='radio' value='12'>
+
+    <input value='AM'>
+    <input value='PM'>
+    24 hour
+    <input type='radio' value='12' checked>
+
+    <input type='radio' value='zero'>
+    <input type='radio' value='no zero'>
+    <br>
+    Date -
+    dd/mm/yy
+    <input type='radio' value='0' checked>
+    mm/dd/yy
+    <input type='radio' value='1'>
+    dd Mmm yy
+    <input type='radio' value='2'>
+
+    Custom
+    <input type='radio' value='3'>
+    <!-- Only required if custom is selected -->
+    <input required name='dateTimeFormat' value='yy-mm-dd'>
+</div>
+{{end}}
