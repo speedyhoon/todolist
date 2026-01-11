@@ -10,6 +10,7 @@ import (
 	"log"
 	"net/http"
 	"path/filepath"
+	"strings"
 )
 
 const (
@@ -34,7 +35,7 @@ func render(w http.ResponseWriter, p page) {
 	//#ifdef DEBUG
 	var err error
 	tmpl8, err := template.New("").Funcs(tempFuncs).ParseFiles(
-		filepath.Join(dirHTML, "home"+ext.GoHTML),
+		filepath.Join(dirHTML, strings.ToLower(p.Title)+ext.GoHTML),
 	)
 	if err != nil {
 		inf.Println(err)

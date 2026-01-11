@@ -12,5 +12,6 @@ const (
 
 func init() {
 	http.HandleFunc(urlInbox, inbox)
+	http.HandleFunc(urlUpcoming, upcoming)
 	get404(home)
 }
