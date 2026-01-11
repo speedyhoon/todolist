@@ -12,11 +12,12 @@ import (
 var (
 	// Database connection.
 	db *bolt.DB
-
-	// Database bucket (table) names.
-	tblAutoInc = []byte{0}
-	tblProject = []byte{1}
 )
+
+// Database bucket (table) names.
+func tblAutoInc() []byte  { return []byte{0} }
+func tblProject() []byte  { return []byte{1} }
+func tblComplete() []byte { return []byte{2} }
 
 func startDB(dbPath string) {
 	// Create database directory if needed.
@@ -34,8 +35,9 @@ func startDB(dbPath string) {
 	// Prepare database by creating all buckets (tables) needed. Otherwise, view (read only) transactions will fail.
 	err = db.Update(func(tx *bolt.Tx) error {
 		for name, bucketName := range map[string][]byte{
-			"AutoInc": tblAutoInc,
-			"Project": tblProject,
+			"AutoInc":  tblAutoInc(),
+			"Project":  tblProject(),
+			"Complete": tblComplete(),
 		} {
 			_, err = tx.CreateBucketIfNotExists(bucketName)
 			if err != nil {
